@@ -1,0 +1,4 @@
+Possible forecasting models:
+ -Moving average
+ -Linear Regression
+ -ARIMA

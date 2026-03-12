@@ -3,20 +3,20 @@ import pandas as pd
 import plotly.express as px
 from sklearn.ensemble import IsolationForest
 
-st.title("⚡ Smart Energy Consumption Dashboard")
+st.title("Smart Energy Consumption Dashboard")
 st.write("Machine Learning analysis of household energy consumption")
 
 # ---------------- Project Description ----------------
 st.markdown("""
-### 🔎 Project Overview
+project Overview
 This dashboard analyzes **household electricity consumption** using **machine learning techniques**.
 
 Features:
-- 📊 Interactive energy visualization
-- 🚨 Machine learning anomaly detection
-- ⚡ Energy usage analytics
-- 🌍 Carbon emission estimation
-- ⬇ Download anomaly reports
+-Interactive energy visualization
+-Machine learning anomaly detection
+-Energy usage analytics
+-Carbon emission estimation
+-Download anomaly reports
 
 Goal: Identify unusual electricity consumption patterns and understand energy usage behavior.
 """)
@@ -60,11 +60,11 @@ contamination = st.sidebar.slider(
 data = df.head(rows)
 
 # ---------------- Dataset Preview ----------------
-st.subheader("📊 Dataset Preview")
+st.subheader("Dataset Preview")
 st.dataframe(data.head())
 
 # ---------------- Energy Graph ----------------
-st.subheader("📈 Energy Consumption Over Time")
+st.subheader(" Energy Consumption Over Time")
 
 fig = px.line(
     data,
@@ -76,7 +76,7 @@ fig = px.line(
 st.plotly_chart(fig)
 
 # ---------------- Average Energy ----------------
-st.subheader("⚡ Average Energy Usage")
+st.subheader(" Average Energy Usage")
 
 avg_energy = data["Global_active_power"].mean()
 
@@ -86,7 +86,7 @@ st.metric(
 )
 
 # ---------------- ML Anomaly Detection ----------------
-st.subheader("🚨 ML Anomaly Detection")
+st.subheader(" ML Anomaly Detection")
 
 model = IsolationForest(contamination=contamination)
 
@@ -117,7 +117,7 @@ st.download_button(
 )
 
 # ---------------- Carbon Estimation ----------------
-st.subheader("🌍 Estimated Carbon Emission")
+st.subheader("Estimated Carbon Emission")
 
 carbon = avg_energy * 0.4
 
